@@ -53,11 +53,11 @@ body {
 
   .navbar {
     &.nav-custom {
-      --bs-navbar-color: #000;
-      --bs-navbar-hover-color: #666;
-      --bs-navbar-active-color: #000;
-      --bs-navbar-brand-color: #236BFD;
-      --bs-navbar-brand-hover-color: #236BFD;
+      --bs-navbar-color: var(--cc-nav-link);
+      --bs-navbar-hover-color: var(--cc-nav-link-hover);
+      --bs-navbar-active-color: var(--cc-nav-link);
+      --bs-navbar-brand-color: var(--cc-accent);
+      --bs-navbar-brand-hover-color: var(--cc-accent);
       background: var(--cc-surface);
       border: 0px;
       border-radius: 0px;
@@ -684,6 +684,13 @@ body {
   margin: 0 auto;
 }
 
+/*Company logos are drawn for a light background*/
+[data-bs-theme=dark] #carousel-companies .carousel-item img {
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px;
+}
+
 .sidebar {
   color: var(--cc-text-strong);
   background: var(--cc-surface);
@@ -865,6 +872,14 @@ body {
       box-shadow: none;
     }
   }
+}
+
+/*Cards with a colour from _data/*.yml keep their light background, so they keep the light text*/
+[data-bs-theme=dark] .addon-card[style] {
+  --cc-text: #333;
+  --cc-text-card-title: #555;
+  --cc-surface-overlay: rgba(255, 255, 255, 0.9);
+  --cc-code-bg: #f5f9fd;
 }
 
 @media screen and (min-width: 1px) and (max-width: 767px) {

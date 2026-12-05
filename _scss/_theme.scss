@@ -3,7 +3,7 @@
 /*
   Colours that look the same in every scheme stay literal where they are used:
   content on the brand blue banner, hero and footer, white backdrops behind
-  logos, shadows and the --bs-* variables of buttons and the navbar.
+  logos, shadows and the --bs-* variables of buttons.
 */
 
 :root {
@@ -34,6 +34,8 @@
   --cc-border-card-info: #bce8f1;
   --cc-border-card-success: #d6e9c6;
 
+  --cc-nav-link: #000;
+  --cc-nav-link-hover: #666;
   --cc-nav-active-color: #fff;
   --cc-nav-active-bg: #080808;
 
@@ -42,4 +44,58 @@
   --cc-code-inline-bg: #f9f2f4;
   --cc-blockquote-bg: #feffd1;
   --cc-alert-link: #3174af;
+}
+
+/*
+  :root[data-bs-theme=dark] outranks the plain :root of this file and of
+  _base.scss, and Bootstrap's own [data-bs-theme=dark] rules.
+*/
+
+:root[data-bs-theme=dark] {
+  --bs-body-color: #d4d8de;
+  --bs-body-color-rgb: 212, 216, 222;
+  --bs-body-bg: #1e2228;
+  --bs-body-bg-rgb: 30, 34, 40;
+  --bs-link-color: #6ea8fe;
+  --bs-link-color-rgb: 110, 168, 254;
+  --bs-link-hover-color: #9ec5fe;
+  --bs-link-hover-color-rgb: 158, 197, 254;
+
+  --cc-accent: #5b93ff;
+
+  --cc-body-bg: #15181d;
+  --cc-surface: #1e2228;
+  --cc-surface-muted: #262b32;
+  --cc-surface-overlay: rgba(30, 34, 40, 0.9);
+  --cc-hover-bg: #2f353d;
+
+  --cc-text: #d4d8de;
+  --cc-text-strong: #f1f3f5;
+  --cc-text-heading: #e2e5ea;
+  --cc-text-heading-small: #9aa1ab;
+  --cc-text-lead: #dde1e6;
+  --cc-text-post: #c9ced5;
+  --cc-text-card-title: #c4c9d0;
+  --cc-text-muted: #a3a9b2;
+  --cc-text-subtle: #9aa1ab;
+  --cc-text-hover: #f1f3f5;
+  --cc-icon: #a3a9b2;
+
+  --cc-border: #3a4048;
+  --cc-border-light: #2c3138;
+  --cc-border-strong: #5c636d;
+  --cc-border-well: #343a42;
+  --cc-border-card-info: #1f5566;
+  --cc-border-card-success: #2f5a2f;
+
+  --cc-nav-link: #e9ecef;
+  --cc-nav-link-hover: #a3a9b2;
+  --cc-nav-active-color: #fff;
+  --cc-nav-active-bg: #2f353d;
+
+  --cc-code-bg: #15181d;
+  --cc-code-inline-color: #ff7aa2;
+  --cc-code-inline-bg: #3a2430;
+  --cc-blockquote-bg: #3a3820;
+  --cc-alert-link: #8ab4f8;
 }
