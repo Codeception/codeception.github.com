@@ -56,8 +56,8 @@ body {
       --bs-navbar-color: var(--cc-nav-link);
       --bs-navbar-hover-color: var(--cc-nav-link-hover);
       --bs-navbar-active-color: var(--cc-nav-link);
-      --bs-navbar-brand-color: #236BFD;
-      --bs-navbar-brand-hover-color: #236BFD;
+      --bs-navbar-brand-color: var(--cc-accent);
+      --bs-navbar-brand-hover-color: var(--cc-accent);
       background: var(--cc-surface);
       border: 0px;
       border-radius: 0px;
