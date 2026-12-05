@@ -1,0 +1,45 @@
+/*Theme: site colours that depend on the colour scheme*/
+
+/*
+  Colours that look the same in every scheme stay literal where they are used:
+  content on the brand blue banner, hero and footer, white backdrops behind
+  logos, shadows and the --bs-* variables of buttons and the navbar.
+*/
+
+:root {
+  --cc-accent: #236bfd;
+
+  --cc-body-bg: #f5f9fd;
+  --cc-surface: #fff;
+  --cc-surface-muted: #f5f5f5;
+  --cc-surface-overlay: rgba(255, 255, 255, 0.9);
+  --cc-hover-bg: #ddd;
+
+  --cc-text: #333;
+  --cc-text-strong: #000;
+  --cc-text-heading: #45414b;
+  --cc-text-heading-small: #777;
+  --cc-text-lead: #272727;
+  --cc-text-post: #444;
+  --cc-text-card-title: #555;
+  --cc-text-muted: #666;
+  --cc-text-subtle: #757575;
+  --cc-text-hover: #262626;
+  --cc-icon: #696969;
+
+  --cc-border: #ddd;
+  --cc-border-light: #eee;
+  --cc-border-strong: #999;
+  --cc-border-well: #e3e3e3;
+  --cc-border-card-info: #bce8f1;
+  --cc-border-card-success: #d6e9c6;
+
+  --cc-nav-active-color: #fff;
+  --cc-nav-active-bg: #080808;
+
+  --cc-code-bg: #f5f9fd;
+  --cc-code-inline-color: #c7254e;
+  --cc-code-inline-bg: #f9f2f4;
+  --cc-blockquote-bg: #feffd1;
+  --cc-alert-link: #3174af;
+}
