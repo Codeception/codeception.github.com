@@ -9,6 +9,18 @@
         {% endif %}
     </title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        // Set the colour scheme before the page renders to avoid a flash of the wrong one; js/theme-switch.js does the rest
+        (function () {
+            var theme = null;
+            try {
+                theme = localStorage.getItem('theme');
+            } catch (e) {
+            }
+            var dark = theme === 'dark' || (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            document.documentElement.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+        })();
+    </script>
     <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
     {% if page.download %}
     <meta http-equiv="refresh" content="3;url={{ page.download }}">
@@ -142,6 +154,20 @@
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item" href="https://opencollective.com/codeception"><strong>Support us via
                             OpenCollective!</strong></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Colour scheme">
+                        <i class="bi bi-circle-half js-theme-icon" aria-hidden="true"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><button type="button" class="dropdown-item" data-theme-value="light" aria-pressed="false">
+                            <i class="bi bi-sun-fill me-2" aria-hidden="true"></i>Light</button></li>
+                        <li><button type="button" class="dropdown-item" data-theme-value="dark" aria-pressed="false">
+                            <i class="bi bi-moon-stars-fill me-2" aria-hidden="true"></i>Dark</button></li>
+                        <li><button type="button" class="dropdown-item" data-theme-value="auto" aria-pressed="false">
+                            <i class="bi bi-circle-half me-2" aria-hidden="true"></i>Auto</button></li>
                     </ul>
                 </li>
                 <li class="nav-item nav-social-links">
