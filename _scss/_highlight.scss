@@ -230,10 +230,10 @@
 
   > pre {
     font-family: "Roboto Mono", monospace;
-    background: #F5F9FD;
+    background: var(--cc-code-bg);
     font-size: 85%;
     padding: 5px;
-    color: #000;
+    color: var(--cc-text-strong);
     font-weight: bold;
     margin-bottom: 1em;
     max-width: 100%;
@@ -305,10 +305,10 @@
 
 pre.highlight {
   font-family: "Roboto Mono", monospace;
-  background: #F5F9FD;
+  background: var(--cc-code-bg);
   font-size: 85%;
   padding: 5px;
-  color: #000;
+  color: var(--cc-text-strong);
   font-weight: bold;
   margin-bottom: 1em;
   max-width: 100%;
@@ -317,8 +317,8 @@ pre.highlight {
 }
 
 p code, li code {
-  color: #333;
-  background: #f5f9fd;
+  color: var(--cc-text);
+  background: var(--cc-code-bg);
   font-family: "Roboto Mono", monospace;
   padding: 0 5px;
   border: none;

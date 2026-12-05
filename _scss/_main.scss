@@ -53,9 +53,9 @@ body {
 
   .navbar {
     &.nav-custom {
-      --bs-navbar-color: #000;
-      --bs-navbar-hover-color: #666;
-      --bs-navbar-active-color: #000;
+      --bs-navbar-color: var(--cc-nav-link);
+      --bs-navbar-hover-color: var(--cc-nav-link-hover);
+      --bs-navbar-active-color: var(--cc-nav-link);
       --bs-navbar-brand-color: #236BFD;
       --bs-navbar-brand-hover-color: #236BFD;
       background: var(--cc-surface);

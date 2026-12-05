@@ -3,7 +3,7 @@
 /*
   Colours that look the same in every scheme stay literal where they are used:
   content on the brand blue banner, hero and footer, white backdrops behind
-  logos, shadows and the --bs-* variables of buttons and the navbar.
+  logos, shadows and the --bs-* variables of buttons.
 */
 
 :root {
@@ -34,6 +34,8 @@
   --cc-border-card-info: #bce8f1;
   --cc-border-card-success: #d6e9c6;
 
+  --cc-nav-link: #000;
+  --cc-nav-link-hover: #666;
   --cc-nav-active-color: #fff;
   --cc-nav-active-bg: #080808;
 
