@@ -323,3 +323,121 @@ p code, li code {
   padding: 0 5px;
   border: none;
 }
+[data-bs-theme=dark] .highlight {
+  .hll {
+    background-color: #3d3d1f;
+  }
+
+  .c, .cm, .c1 {
+    color: #7fb5c4;
+  }
+
+  .cs {
+    color: #7fb5c4;
+    background-color: #3a2a2a;
+  }
+
+  .k {
+    color: #d0d4da;
+  }
+
+  .o {
+    color: #a8aeb6;
+  }
+
+  .cp, .w {
+    color: #c9ced5;
+  }
+
+  .gd {
+    color: #ff7b72;
+  }
+
+  .gr {
+    color: #ff6b6b;
+  }
+
+  .gh, .gt {
+    color: #79a8ff;
+  }
+
+  .gi {
+    color: #56d364;
+  }
+
+  .go {
+    color: #9aa1ab;
+  }
+
+  .gp, .sx {
+    color: #f0883e;
+  }
+
+  .gu {
+    color: #d2a8ff;
+  }
+
+  .kc, .kd, .kn, .kp, .kr, .nb, .ow, .bp {
+    color: #56c26a;
+  }
+
+  .kt {
+    color: #ff9e7a;
+  }
+
+  .m, .mf, .mh, .mi, .mo, .il {
+    color: #7ee0a8;
+  }
+
+  .s, .sd, .s2, .se, .sh, .s1 {
+    color: #8fdc9a;
+  }
+
+  .na {
+    color: #8cbcf5;
+  }
+
+  .nc, .no, .ne, .nf {
+    color: #82aaff;
+  }
+
+  .nd {
+    color: #b0b6be;
+  }
+
+  .ni {
+    color: #ff8a65;
+  }
+
+  .nl {
+    color: #8fa8ff;
+  }
+
+  .nn {
+    color: #4fc1e9;
+  }
+
+  .nt {
+    color: #39c5d6;
+  }
+
+  .nv, .vc, .vg, .vi {
+    color: #d49bf0;
+  }
+
+  .sb, .sc {
+    color: #8ab4e8;
+  }
+
+  .si {
+    color: #9cc4ef;
+  }
+
+  .sr {
+    color: #7aa6d8;
+  }
+
+  .ss {
+    color: #a6d65a;
+  }
+}

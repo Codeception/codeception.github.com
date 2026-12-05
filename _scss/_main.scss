@@ -684,6 +684,13 @@ body {
   margin: 0 auto;
 }
 
+/*Company logos are drawn for a light background*/
+[data-bs-theme=dark] #carousel-companies .carousel-item img {
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px;
+}
+
 .sidebar {
   color: var(--cc-text-strong);
   background: var(--cc-surface);
@@ -865,6 +872,13 @@ body {
       box-shadow: none;
     }
   }
+}
+
+/*Cards with a colour from _data/*.yml keep their light background, so they keep the light text*/
+[data-bs-theme=dark] .addon-card[style] {
+  --cc-text: #333;
+  --cc-text-card-title: #555;
+  --cc-surface-overlay: rgba(255, 255, 255, 0.9);
 }
 
 @media screen and (min-width: 1px) and (max-width: 767px) {
