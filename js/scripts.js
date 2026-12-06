@@ -51,7 +51,7 @@
     }, jQuery.fn.toc.defaults = {
         container: "body",
         selectors: "h1,h2,h3",
-        smoothScrolling: !0,
+        smoothScrolling: !1,
         prefix: "toc",
         onHighlight: function () {
         },
