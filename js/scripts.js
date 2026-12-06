@@ -264,6 +264,14 @@ $(document).ready(function () {
     }
 });
 
+// The TOC creates the anchors after the browser tried to scroll to the URL fragment, so scroll there now
+$(document).ready(function () {
+    if (location.hash) {
+        var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView();
+    }
+});
+
 
 var _gaq = _gaq || [];
 _gaq.push(['_setAccount', 'UA-1899308-9']);
