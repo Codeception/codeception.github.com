@@ -49,3 +49,9 @@
 .algolia__result-text {
   font-size: 1em;
 }
+
+[data-bs-theme=dark] .algolia__input {
+  color: var(--cc-text);
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-border-strong);
+}
