@@ -51,7 +51,7 @@
     }, jQuery.fn.toc.defaults = {
         container: "body",
         selectors: "h1,h2,h3",
-        smoothScrolling: !0,
+        smoothScrolling: !1,
         prefix: "toc",
         onHighlight: function () {
         },
@@ -261,6 +261,14 @@ $(document).ready(function () {
         navbarToggle.click(function () {
             $('.row.home').toggleClass('no-padding-top');
         });
+    }
+});
+
+// The TOC creates the anchors after the browser tried to scroll to the URL fragment, so scroll there now
+$(document).ready(function () {
+    if (location.hash) {
+        var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView();
     }
 });
 
