@@ -207,6 +207,9 @@ Configuration loading order:
 3. `Acceptance.suite.dist.yml`
 4. `Acceptance.suite.yml`
 5. environment config
+6. values passed with `--override` (`-o`)
+
+Since Codeception 5.4.0, `--override` values take precedence over suite and environment config. Before, they were only applied to the global config, so a value also set in a suite or environment config was not overridden.
 
 ## PHP Constants
 
