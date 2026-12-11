@@ -57,6 +57,9 @@ There is the `WebDriver` module for acceptance testing, modules for all popular 
 Modules are considered to be the most valuable part of Codeception.
 They are constantly improving to provide the best testing experience, and be flexible to satisfy everyone's needs.
 
+Since Codeception 5.4.0, `codecept --version` lists the installed modules and their versions
+(or the bundled modules, when Codeception is executed from the phar).
+
 ### Module Conflicts
 
 Modules may conflict with one another. If a module implements `Codeception\Lib\Interfaces\ConflictsWithModule`,
