@@ -657,7 +657,7 @@ Copy this seed value from the output to be able to rerun tests in the same order
 
 ```bash
 $ codecept run
-Codeception PHP Testing Framework v5.3.7 https://stand-with-ukraine.pp.ua
+Codeception PHP Testing Framework v5.4.0 https://stand-with-ukraine.pp.ua
 [Seed] 1872290562
 ```
 
