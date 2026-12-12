@@ -9,6 +9,63 @@ title: Codeception Changelog
 
 
 
+### Codeception 5.4.0: 5.4.0
+
+Released by [![](https://avatars.githubusercontent.com/u/20659830?v=4&s=16){:height="16" width="16"} W0rma](https://github.com/W0rma) on 2026/12/12 08:24:53 / [Repository](https://github.com/Codeception/Codeception)   / [Releases](https://github.com/Codeception/Codeception/releases)
+
+
+
+## What's Changed
+
+**Behaviour changes:**
+
+* `--override` values now take precedence over suite and environment config ([#6985](https://github.com/Codeception/Codeception/issues/6985))
+* A single `#[Examples]` attribute with non-array arguments now describes one example instead of one example per argument ([#6976](https://github.com/Codeception/Codeception/issues/6976))
+* Backslashes in step arguments are no longer doubled in output; `Step::clean()` is deprecated ([#6983](https://github.com/Codeception/Codeception/issues/6983))
+* `self-update` downloads from GitHub releases and stays within the current major version; `SelfUpdate::PHAR_URL` was removed ([#6970](https://github.com/Codeception/Codeception/issues/6970))
+* `--version` output now spans multiple lines and lists installed modules ([#6981](https://github.com/Codeception/Codeception/issues/6981))
+* The HTML report lists errored tests in a separate "Errors" tab instead of "Failed" ([#6989](https://github.com/Codeception/Codeception/issues/6989))
+* Cests marked `#[CoversNothing]` no longer contribute to code coverage ([#6968](https://github.com/Codeception/Codeception/issues/6968))
+
+**Changes:**
+
+* Bump Debian version in Dockerfile (bullseye -> trixie) in [#6959](https://github.com/Codeception/Codeception/issues/6959)
+* Update contributor docs and Docker test setup in [#6962](https://github.com/Codeception/Codeception/issues/6962)
+* Build codecept.phar with Box and attach it to GitHub releases in [#6960](https://github.com/Codeception/Codeception/issues/6960)
+* Fix `#[CoversNothing]` coverage with PHPUnit 12 in [#6968](https://github.com/Codeception/Codeception/issues/6968)
+* Build and push the Docker images with GitHub Actions by in [#6961](https://github.com/Codeception/Codeception/issues/6961)
+* Fix dead "See Source" links in ext/README.md by **[farisbasha](https://github.com/farisbasha)** in [#6969](https://github.com/Codeception/Codeception/issues/6969)
+* Remove leftover debug output of --override values in config:validate in [#6964](https://github.com/Codeception/Codeception/issues/6964)
+* Respect coverage settings with php-code-coverage 14 in [#6966](https://github.com/Codeception/Codeception/issues/6966)
+* Fix generate:test producing invalid code for suites without an actor in [#6967](https://github.com/Codeception/Codeception/issues/6967)
+* Warn in config:validate when no suites are defined in [#6965](https://github.com/Codeception/Codeception/issues/6965)
+* Allow PHP constants in YAML configuration files in [#6963](https://github.com/Codeception/Codeception/issues/6963)
+* Self-update from GitHub releases in [#6970](https://github.com/Codeception/Codeception/issues/6970)
+* Add `#[ExampleRow]` attribute to describe a single example in [#6975](https://github.com/Codeception/Codeception/issues/6975)
+* Allow a single `#[Examples]` attribute to describe one example in [#6976](https://github.com/Codeception/Codeception/issues/6976)
+* Update Configuration.php: Adding path to missing config file error message by **[ThomasLandauer](https://github.com/ThomasLandauer)** in [#6939](https://github.com/Codeception/Codeception/issues/6939)
+* Build Docker images for all supported PHP versions in [#6978](https://github.com/Codeception/Codeception/issues/6978)
+* Make the PHP version of the Docker test setup configurable in [#6979](https://github.com/Codeception/Codeception/issues/6979)
+* Fix PHP 8.6 deprecation warning in [#6974](https://github.com/Codeception/Codeception/issues/6974)
+* Fix typos and outdated information in documentation in [#6977](https://github.com/Codeception/Codeception/issues/6977)
+* Remove outdated files in [#6988](https://github.com/Codeception/Codeception/issues/6988)
+* Fix TypeError for repeated `#[Depends]` attributes in unit tests in [#6980](https://github.com/Codeception/Codeception/issues/6980)
+* Fix "Array to string conversion" for array groups in included apps in [#6982](https://github.com/Codeception/Codeception/issues/6982)
+* Fix class detection for readonly anonymous classes in [#6987](https://github.com/Codeception/Codeception/issues/6987)
+* List installed modules in --version output in [#6981](https://github.com/Codeception/Codeception/issues/6981)
+* Let --override take precedence over suite and environment config in [#6985](https://github.com/Codeception/Codeception/issues/6985)
+* Ignore deleted tests in failed group in [#6984](https://github.com/Codeception/Codeception/issues/6984)
+* Do not double backslashes in step arguments in [#6983](https://github.com/Codeception/Codeception/issues/6983)
+* Publish Docker images for arm64 in [#6986](https://github.com/Codeception/Codeception/issues/6986)
+* Show errored tests separately in the HTML report in [#6989](https://github.com/Codeception/Codeception/issues/6989)
+* Test each supported PHPUnit major version in CI in [#6990](https://github.com/Codeception/Codeception/issues/6990)
+
+## New Contributors
+* **[farisbasha](https://github.com/farisbasha)** made their first contribution in https://github.com/Codeception/Codeception/pull/6969
+
+**Full Changelog**: https://github.com/Codeception/Codeception/compare/5.3.7...5.4.0
+
+
 ### module-amqp 3.1.0: 3.1.0
 
 Released by [![](https://avatars.githubusercontent.com/u/20659830?v=4&s=16){:height="16" width="16"} W0rma](https://github.com/W0rma) on 2026/11/21 12:36:33 / [Repository](https://github.com/Codeception/module-amqp)   / [Releases](https://github.com/Codeception/module-amqp/releases)
@@ -2622,17 +2679,6 @@ Summary of all differences from Codeception 4
 * PHP 8
 * PHPUnit 9 (prepared for upcoming PHPUnit 10)
 * Symfony 4.4 - 6.x
-
-
-### Codeception 5.0.0-RC8: 5.0.0-RC8
-
-Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:height="16" width="16"} Naktibalda](https://github.com/Naktibalda) on 2022/07/28 08:25:46 / [Repository](https://github.com/Codeception/Codeception)   / [Releases](https://github.com/Codeception/Codeception/releases)
-
-
-
-* Deprecated untyped method arguments in Cest format [#6521](https://github.com/Codeception/Codeception/issues/6521)
-* Improved code style of generated files [#6522](https://github.com/Codeception/Codeception/issues/6522)
-* Removed "Powered by PHPUnit" message [#6520](https://github.com/Codeception/Codeception/issues/6520)
 
 
 ### module-webdriver 3.1.2: 3.1.2

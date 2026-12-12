@@ -14,8 +14,8 @@ By default, it will create 3 suites **Acceptance**, **Functional**, and **Unit**
 
 * `codecept bootstrap` - creates `tests` dir and `codeception.yml` in current dir.
 * `codecept bootstrap --empty` - creates `tests` dir without suites
-* `codecept bootstrap --namespace Frontend` - creates tests, and use `Frontend` namespace for actor classes and helpers.
-* `codecept bootstrap --actor Wizard` - sets actor as Wizard, to have `TestWizard` actor in tests.
+* `codecept bootstrap --namespace Frontend` - creates tests, and uses `Frontend` namespace for actor classes and helpers.
+* `codecept bootstrap --actor Wizard` - sets actor suffix to Wizard, to have `AcceptanceWizard`, `FunctionalWizard`, and `UnitWizard` actors in tests.
 * `codecept bootstrap path/to/the/project` - provide different path to a project, where tests should be placed
 
 
@@ -23,8 +23,8 @@ By default, it will create 3 suites **Acceptance**, **Functional**, and **Unit**
 
 ## Build
 
-Generates Actor classes (initially Guy classes) from suite configs.
-Starting from Codeception 2.0 actor classes are auto-generated. Use this command to generate them manually.
+Generates Actor classes from suite configs.
+Actor classes are auto-generated. Use this command to generate them manually.
 
 * `codecept build`
 * `codecept build path/to/project`
@@ -49,12 +49,12 @@ Recursively cleans `output` directory and generated code.
 ## ConfigValidate
 
 Validates and prints Codeception config.
-Use it do debug Yaml configs
+Use it to debug Yaml configs
 
 Check config:
 
-* `codecept config`: check global config
-* `codecept config Unit`: check suite config
+* `codecept config:validate`: check global config
+* `codecept config:validate Unit`: check suite config
 
 Load config:
 
@@ -65,7 +65,7 @@ Check overriding config values (like in `run` command)
 
 * `codecept config:validate -o "settings: shuffle: true"`: enable shuffle
 * `codecept config:validate -o "settings: lint: false"`: disable linting
-* `codecept config:validate -o "reporters: report: \Custom\Reporter" --report`: use custom reporter
+* `codecept config:validate Functional -o "modules: config: Db: dsn: 'mysql:host=localhost;dbname=test'"`: change module config of suite
 
 
 
@@ -97,7 +97,7 @@ Generates Cest (scenario-driven object-oriented test) file:
 * `codecept generate:cest suite Login`
 * `codecept g:cest suite subdir/subdir/testnameCest.php`
 * `codecept g:cest suite LoginCest -c path/to/project`
-* `codecept g:cest "App\Login"`
+* `codecept g:cest suite "App\Login"`
 
 
 
@@ -108,7 +108,7 @@ Generates empty environment configuration file into envs dir:
 
  * `codecept g:env firefox`
 
-Required to have `envs` path to be specified in `codeception.yml`
+Requires `envs` path to be specified in `codeception.yml`
 
 
 
@@ -164,7 +164,7 @@ Generates user-friendly text scenarios from scenario-driven tests (Cest).
 ## GenerateSnapshot
 
 Generates Snapshot.
-Snapshot can be used to test dynamical data.
+Snapshots can be used to test dynamic data.
 If suite name is provided, an actor class will be included into placeholder
 
 * `codecept g:snapshot UserEmails`
@@ -185,19 +185,18 @@ Generates StepObject class. You will be asked for steps you want to implement.
 
 ## GenerateSuite
 
-Create new test suite. Requires suite name and actor name
+Creates new test suite. Requires suite name, actor name is optional.
 
-* ``
-* `codecept g:suite Api` -> api + ApiTester
-* `codecept g:suite Integration Code` -> integration + CodeTester
-* `codecept g:suite Frontend Front` -> frontend + FrontTester
+* `codecept g:suite Api` -> Api + ApiTester
+* `codecept g:suite Integration Code` -> Integration + Code
+* `codecept g:suite Frontend Front` -> Frontend + Front
 
 
 
 
 ## GenerateTest
 
-Generates skeleton for Unit Test that extends `Codeception\TestCase\Test`.
+Generates skeleton for Unit Test that extends `Codeception\Test\Unit`.
 
 * `codecept g:test Unit User`
 * `codecept g:test Unit "App\User"`
@@ -211,10 +210,10 @@ Code snippets are expected to be implemented in Actor or PageObjects
 
 Usage:
 
-* `codecept gherkin:snippets Acceptance` - snippets from all feature of acceptance tests
-* `codecept gherkin:snippets Acceptance/feature/users` - snippets from `feature/users` dir of acceptance tests
+* `codecept gherkin:snippets Acceptance` - snippets from all features of acceptance tests
+* `codecept gherkin:snippets Acceptance feature/users` - snippets from `feature/users` dir of acceptance tests
 * `codecept gherkin:snippets Acceptance user_account.feature` - snippets from a single feature file
-* `codecept gherkin:snippets Acceptance/feature/users/user_accout.feature` - snippets from feature file in a dir
+* `codecept gherkin:snippets Acceptance feature/users/user_account.feature` - snippets from feature file in a dir
 
 
 
@@ -252,7 +251,7 @@ Usage:
 
 Verbosity modes:
 
-* `codecept run -v`:
+* `codecept run -v`: print enabled modules of each suite and more detailed results
 * `codecept run --steps`: print step-by-step execution
 * `codecept run -vv`: print steps and debug information
 * `codecept run --debug`: alias for `-vv`
@@ -267,6 +266,9 @@ Override config values:
 
 * `codecept run -o "settings: shuffle: true"`: enable shuffle
 * `codecept run -o "settings: lint: false"`: disable linting
+* `codecept run -o "modules: config: Db: dsn: 'mysql:host=localhost;dbname=test'"`: change module config
+
+Overridden values take precedence over suite and environment config.
 
 Run with specific extension
 
@@ -305,6 +307,7 @@ Options:
  --coverage-text        Generate CodeCoverage text report in file (default: "coverage.txt")
  --coverage-phpunit     Generate CodeCoverage PHPUnit report in file (default: "coverage-phpunit")
  --coverage-cobertura   Generate CodeCoverage Cobertura report in file (default: "coverage-cobertura")
+ --coverage-crap4j      Generate CodeCoverage report in Crap4J XML format (default: "crap4j.xml")
  --no-exit              Don't finish with exit code
  --group (-g)           Groups of tests to be executed (multiple values allowed)
  --skip (-s)            Skip selected suites (multiple values allowed)
@@ -312,6 +315,11 @@ Options:
  --env                  Run tests in selected environments. (multiple values allowed, environments can be merged with ',')
  --fail-fast (-f)       Stop after nth failure (defaults to 1)
  --no-rebuild           Do not rebuild actor classes on start
+ --ext (-e)             Run with extension enabled (multiple values allowed)
+ --shard                Execute subset of tests to run tests on different machines, e.g. 1/3, 2/3, 3/3
+ --filter               Filter tests by name
+ --grep                 Filter tests by name (alias to --filter)
+ --no-artifacts         Don't report about artifacts
  --help (-h)            Display this help message.
  --quiet (-q)           Do not output any message. Almost the same as `--silent`
  --verbose (-v|vv|vvv)  Increase the verbosity of messages: `v` for normal output, `vv` for steps and debug, `vvv` for Codeception-internal debug
@@ -328,7 +336,8 @@ Options:
 
 ## SelfUpdate
 
-Auto-updates phar archive from official site: 'https://codeception.com/codecept.phar' .
+Updates the phar archive to the latest release of the same major version from GitHub:
+https://github.com/Codeception/Codeception/releases
 
 * `php codecept.phar self-update`
 

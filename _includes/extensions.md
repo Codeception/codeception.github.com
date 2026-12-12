@@ -25,7 +25,7 @@ OK (80 tests, 124 assertions)
 ```
 
 
-Enable this reporter with `--ext option`
+Enable this reporter with `--ext` option
 
 ```
 codecept run --ext DotReporter
@@ -48,9 +48,9 @@ composer require monolog/monolog
 ```
 
 Codeception's core/internal stuff is logged into `tests/_output/codeception.log`.
-Test suites' steps are logged into `tests/_output/<test_full_name>-<rotation_date>.log`.
+Test suites' steps are logged into `tests/_output/<suite_name>-<rotation_date>.log`.
 
-To enable this module add to your `codeception.yml`:
+To enable this extension add to your `codeception.yml`:
 
 ``` yaml
 extensions:
@@ -86,11 +86,11 @@ extensions:
 #### Configuration
 
 * `delete_successful` (default: true) - delete screenshots for successfully passed tests  (i.e. log only failed and errored tests).
-* `module` (default: WebDriver) - which module for screenshots to use. Set `AngularJS` if you want to use it with AngularJS module. Generally, the module should implement `Codeception\Lib\Interfaces\ScreenshotSaver` interface.
+* `module` (default: WebDriver) - which module for screenshots to use. The module should implement `Codeception\Lib\Interfaces\ScreenshotSaver` interface.
 * `ignore_steps` (default: []) - array of step names that should not be recorded (given the step passed), * wildcards supported. Meta steps can also be ignored.
 * `success_color` (default: success) - bootstrap values to be used for color representation for passed tests
 * `failure_color` (default: danger) - bootstrap values to be used for color representation for failed tests
-* `error_color` (default: dark) - bootstrap values to be used for color representation for scenarios where there's an issue occurred while generating a recording
+* `error_color` (default: dark) - bootstrap values to be used for color representation for scenarios where an issue occurred while generating a recording
 * `delete_orphaned` (default: false) - delete recording folders created via previous runs
 * `include_microseconds` (default: false) - enable microsecond precision for recorded step time details
 
@@ -100,7 +100,6 @@ extensions:
 extensions:
     enabled:
         - Codeception\Extension\Recorder:
-            module: AngularJS # enable for Angular
             delete_successful: false # keep screenshots of successful tests
             ignore_steps: [have, grab*]
 ```
@@ -135,7 +134,7 @@ Dependent processes run sequentially one by one.
 Can be configured in suite config:
 
 ```yaml
-# acceptance.suite.yml
+# Acceptance.suite.yml
 extensions:
     enabled:
         - Codeception\Extension\RunBefore:
@@ -169,7 +168,7 @@ To change failed group name add:
 ```
 --override "extensions: config: Codeception\Extension\RunFailed: fail-group: another_group1"
 ```
-Remember: If you run tests and they generated custom-named fail group, to run this group, you should add override too
+Remember: If your test run generated a custom-named fail group, add the same override to run this group
 
 **This extension is enabled by default.**
 
@@ -179,6 +178,7 @@ extensions:
 ```
 
 On each execution failed tests are logged and saved into `tests/_output/failed` file.
+Tests whose files were deleted in the meantime are removed from this file before the next run.
 
 
 

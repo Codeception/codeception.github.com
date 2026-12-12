@@ -22,14 +22,14 @@ Module contains **HOOKS** which allow to handle test execution routine.
 
 *public static* **$includeInheritedActions**
 
-By setting it to false module wan't inherit methods of parent class.
+By setting it to false module won't inherit methods of parent class.
 
 
 #### $onlyActions
 
 *public static* **$onlyActions**
 
-Allows to explicitly set what methods have this class.
+Allows to explicitly set which methods this class has.
 
 
 #### $excludeActions
@@ -194,8 +194,8 @@ Config is restored at the end of a test.
 
 <?php
 // cleanup DB only for specific group of tests
-public function _before(Test $test) {
-    if (in_array('cleanup', $test->getMetadata()->getGroups()) {
+public function _before(TestInterface $test) {
+    if (in_array('cleanup', $test->getMetadata()->getGroups())) {
         $this->getModule('Db')->_reconfigure(['cleanup' => true]);
     }
 }
@@ -2543,7 +2543,7 @@ HOOK to be executed when config changes with `_reconfigure`.
 * `param int` $chars
 * `return string`
 
-Short text message to an amount of chars
+Shortens text message to a given number of chars
 
 [See source](https://github.com/Codeception/Codeception/blob/main/src/Codeception/Module.php#L254)
 

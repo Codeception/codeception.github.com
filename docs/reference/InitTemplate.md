@@ -329,7 +329,7 @@ Print warning message
 
 * `return mixed`
 
-Override this class to create customized setup.
+Override this method to create customized setup.
 
 [See source](https://github.com/Codeception/Codeception/blob/main/src/Codeception/InitTemplate.php#L80)
 
