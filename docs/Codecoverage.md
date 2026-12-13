@@ -99,6 +99,20 @@ This option can help you reduce memory usage and fix problems with memory leak o
 XML and HTML reports are stored to the `_output` directory. The best way to review report is to open `index.html` from `tests/_output/coverage` in your browser.
 XML clover reports are used by IDEs (like PHPStorm) or Continuous Integration servers (like Jenkins).
 
+To exclude a test from code coverage, mark it with PHPUnit's `#[CoversNothing]` attribute.
+Since Codeception 5.4.0, this works for Cest classes and methods too:
+
+```php
+<?php
+use PHPUnit\Framework\Attributes\CoversNothing;
+
+#[CoversNothing]
+class SmokeCest
+{
+    // ...
+}
+```
+
 ## Remote CodeCoverage
 
 ### Local Server

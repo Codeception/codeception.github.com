@@ -53,6 +53,8 @@ Run tests with `--html` flag to create html report
 php vendor/bin/codecept run --html
 ```
 
+Since Codeception 5.4.0, tests with errors are listed in a separate "Errors" tab, while the "Failed" tab contains tests with failed assertions only.
+
 HTML report is valuable to present for non-tech colleagues. If you create HTML reports on CI you need to store a report as artifact to display it after. Codeception generates a static HTML file so no additional web server is needed to show it.
 
 ## Testomat.io
