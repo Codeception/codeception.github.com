@@ -273,6 +273,42 @@ class UserCest
 ```
 
 If you have a complex interaction scenario, you may use several step objects in one test.
+Add a parameter for each of them to the test method:
+
+```php
+<?php
+namespace Tests\Acceptance;
+
+use Tests\Support\Step\Acceptance\Admin;
+use Tests\Support\Step\Acceptance\Member;
+
+class UserCest
+{
+    public function adminCreatesMember(Admin $admin, Member $member)
+    {
+        $admin->loginAsAdmin();
+        $admin->createUser('davert', 'secret');
+        $admin->logout();
+
+        $member->loginAs('davert', 'secret');
+        $member->see('Welcome, davert');
+    }
+}
+```
+
+The `createUser`, `logout` and `loginAs` methods are implemented in the step objects
+the same way as `loginAsAdmin` above.
+
+Codeception creates the step objects from the parameter type hints and passes them to the test method.
+Parameters are matched by class, so their order and names don't matter, but a class type hint is required.
+
+All step objects in a test share the same scenario and modules, so they also share one browser session.
+They are different sets of actions within the same test, not independent users acting in parallel.
+That's why the admin logs out before the member logs in.
+
+If many tests in a class need the same step objects, you can inject them once with `_inject()` instead.
+See [Dependency Injection](/docs/AdvancedUsage#Dependency-Injection).
+
 If you feel like adding too many actions into your Actor class
 (which is AcceptanceTester in this case) consider moving some of them into separate StepObjects.
 
