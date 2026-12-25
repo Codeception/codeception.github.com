@@ -2650,7 +2650,7 @@ $I->waitForJS("return $.active == 0;", 60);
 
 #### waitForText
 
-* `param string` $text
+* `param string` $text The text to be present
 * `param int` $timeout seconds
 * `param null|string|array|WebDriverBy` $selector
 * `throws Exception`

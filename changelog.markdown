@@ -9,6 +9,223 @@ title: Codeception Changelog
 
 
 
+### Codeception 6.0.0-RC1: 6.0.0-RC1
+
+Released by [![](https://avatars.githubusercontent.com/u/64917965?v=4&s=16){:height="16" width="16"} TavoNiievez](https://github.com/TavoNiievez) on 2026/12/25 03:58:33 / [Repository](https://github.com/Codeception/Codeception)   / [Releases](https://github.com/Codeception/Codeception/releases)
+
+
+
+The core has been rewritten from scratch. Projects, modules and extensions of Codeception 5 work as they are, except for:
+
+**How to upgrade:**
+
+1. Stay on Codeception 5.4 and update everything else first: PHP 8.4, PHPUnit 12.5 and Symfony 7.4. Version 5.4 supports all of them, so what fails now has nothing to do with version 6. Most changes in tests come from PHPUnit: version 12 has no `withConsecutive()`, `getMockForAbstractClass()` and `setMethods()` any more, and ignores annotations such as `@before`, `@after` and `@requires` without a word. Use the attributes instead
+2. Then require Codeception 6. The first run builds the classes of the actors again
+3. Look through this list if you have extensions or reporters of your own, code coverage, shards, test cases that extend `PHPUnit\Framework\TestCase` with `#[BeforeClass]`, or scripts that read `_output/failed` or names of tests
+
+**Requirements:**
+
+* PHP 8.4 or later
+* PHPUnit 12.5 or 13.5 and later
+* Symfony components 7.4 or 8.1 and later. The module for Lumen doesn't support them
+* Modules whose releases only accept Codeception 5 need an alias in `composer.json` of the project: `"codeception/codeception": "6.0.0-RC1 as 5.4.0"`. Raise the version with each release
+* Packages that extend the core itself need a release for version 6, among them wp-browser, Magento's MFTF and Spryker's Testify
+
+**Behaviour changes: choosing and running tests**
+
+* `codecept run Unit,Typo` fails when one of the suites doesn't exist, instead of running the others
+* A class named `*Test` that has tests, but doesn't extend a test case, stops the run with an explanation
+* Attributes of PHPUnit, such as `#[DataProvider]`, `#[Group]`, `#[TestWith]`, `#[DependsOnClass]` and `#[BackupGlobals]`, and the annotation `@test` work with PHPUnit 13 as well, so more tests may run. Those for its runner don't, such as `#[RunInSeparateProcess]`, `#[Repeat]`, `#[Retry]`, `#[IgnoreDeprecations]` and `#[WithoutErrorHandler]`
+* A unit test that takes arguments is an error if its data provider returns nothing. Data providers can be overridden in subclasses, and an exception in one tells which it was
+* Public static methods of a Cest are no tests, so that they can be data providers
+* A test case that depends on a test which doesn't exist is an error instead of skipped, and all data sets of a test have to pass for the ones that depend on it
+* Tests stay in the same shard as the tests of their suite they depend on, and shuffled tests have another order for a given seed: update all machines of a build at once
+* `setUpBeforeClass()` and `tearDownAfterClass()` run around their class instead of around the suite. Methods with `#[BeforeClass]` and `#[AfterClass]` have to be static
+* Suites without tests don't call `_beforeSuite` and `_afterSuite`, nor send `suite.before` and `suite.after`. If `_beforeSuite` of a module fails, `_afterSuite` is called nonetheless
+* Failures of `_failed` and `_after` of a Cest are reported in addition to the one of the test
+* A module that skips a test in `_before` no longer causes an error, and an exception in `_after` of a module is an error of that test instead of the end of the run
+* An interrupted run fails, even if the test caught the exception. Fatal errors exit with 125
+* Snapshots are decoded to arrays instead of objects, and `--debug` doesn't update them when nobody can confirm it, such as in CI
+* Features are read the way Cucumber and Behat 4 do it: `Rule:` works, and a step may have both a text and a table. Lines below the title of a scenario are its description instead of a part of its name, `\n` in a cell of a table is a line break, and unknown languages and spaces in tags are errors. `getTags()` of a node from the parser keeps the `@`
+* `:num` in steps of Gherkin keeps the minus sign. A step that several contexts define is taken from the ones of tags first, then of roles
+* Steps of Gherkin accept more than two alternatives, such as `click/tap/press`, and endings of two letters in brackets, such as `tax(es)`
+* Tags of `Examples` tables add their scenarios to groups and choose contexts, and the `path` of contexts includes classes at any depth
+* `@group a b` adds a test to two groups, and `-g a,b`, `-x a,b` and `--skip a,b` are lists
+* An exception at the top level of a test file ends the run
+* `run` creates the class of an actor that is missing
+
+**Behaviour changes: configuration, reports and commands**
+
+* The file that a suite extends wins over `codeception.yml` and the `.dist.yml` file of the suite. The one that `codeception.yml` extends wins over `codeception.dist.yml` and the default settings
+* A suite that is configured in `codeception.yml` as well as in its own file uses both, and its own file wins
+* `--override` applies to included projects, too
+* Placeholders of params are replaced in values, not in the text of the file: `[%list%]` is one entry, and `80%n%` is a text
+* Patterns of `include` don't expand `{a,b}`, and have to find a project
+* A params file in PHP is read once per run
+* `settings: backup_globals: true` has an effect, and it's off by default
+* `x_*: groups/part_*.txt` calls the group of `part_a.txt` `x_a.txt` as well as `x_part_a.txt`
+* Without `coverage: include:`, everything except for `vendor` and the tests is covered, and `exclude` has an effect in this case as well. Patterns that match no file cause a warning and empty reports instead of covering everything that is loaded
+* Coverage leaves out `src/A.php` for the pattern `src/*/*.php`, knows no wildcard except for `*`, and covers hidden files. `#[CoversClass]` with a class that doesn't exist causes a warning, and `strict_covers_annotation` has an effect, except for medium and large tests
+* The static analysis of covered files is cached in the directory for temporary files
+* Data of c3 is removed before each suite, so parallel runs need a server each
+* Remote code coverage (`remote: true`) needs PHPUnit 12.5 until c3 supports php-code-coverage 14
+* Test cases in JUnit reports have the attribute `classname`, like those of PHPUnit. Jenkins and GitLab identify tests by it, so their history starts anew once
+* The HTML report shows all reports that modules attach to a test, as links to files or as text, not only `html` and `png`
+* JUnit reports leave out suites without tests, and contain each failure of a test with conditional assertions
+* Full names of tests contain the data set, such as `ACest.php:test[#0](https://github.com/Codeception/Codeception/issues/0)` or `ATest.php:test@name`: in the output, in `_output/failed` and from `Descriptor::getTestFullName()`
+* Underscores in names of tests are printed as spaces
+* `✔` and `✖` are printed on Windows as well, unless `--no-ansi` is given
+* Failed assertions of unit tests are counted, too
+* `config:validate` and `gherkin:steps` print another format, and `run` no longer prints the groups. A missing configuration exits with 1
+* `bootstrap` and `init` install modules only if they can ask, and suites of `bootstrap` have conditional assertions
+* `codecept run packages/a/tests` uses the extensions and the output directory of the project it's started in
+* `codecept clean` also empties `_generated`
+* `generate:scenarios` shows expressions as they are written, and each scenario of a feature on its own instead of the whole file for each of them
+* The extension RunProcess tells when a process has terminated with an error. Its processes and those of RunBefore don't get the variable `SYMFONY_DOTENV_VARS`, so that Symfony applications respect the values of `params`
+* The width of the output is fixed
+* `codecept dry-run` stops at an action that returns an intersection type with a final or readonly class. It leaves out the code of `$I->execute()`
+* `_completion --use-vendor-bin` has no effect
+
+**Behaviour changes: modules and extensions**
+
+* `_inject()` is called on modules without `DependsOnModule` as well
+* `_inject()` and `_before()` of `Codeception\Test\Unit` run before `setUp()`, no matter where it calls `parent::setUp()`
+* Once a test has passed and has been reported, its objects are freed. Listeners of `suite.after` still get all tests, but a new instance of a test case, and names of classes instead of objects from `getArguments()` of steps. Destructors run after each test
+* Helpers are looked up by their namespace, not by the last part of it
+* `Codeception\Subscriber\Console` can't be extended by reporters. Extend `Codeception\Extension` and implement `ConsolePrinter`, like `DotReporter`
+* A helper can't be enabled next to a module of the same name, such as `\Db` and `Db`
+* Helpers are named without a leading backslash, e.g. by `getModules()`
+* `_reconfigure()` of extensions isn't called at the start
+* `$I->execute()` is a step with events, and steps of `dontSee*` and `assert*` are a `Step\Assertion`
+* Listeners and `_failed` get the original exception of a conditional assertion instead of `ConditionalAssertionFailed`
+* Listeners of `result.print.after` are called after the summary
+* Listeners get a step of a feature itself, instead of an empty comment whose `getMetaStep()` returns it
+* The extensions in `Codeception\Extension` have other methods and parameters, which concerns their subclasses
+* `Metadata::getParam()` returns a list for each name, in lower case
+* `Suite::getBaseName()` doesn't contain the namespace
+* `_initialize()` of an extension in `codeception.yml` is called once instead of once more for each suite
+* `Step::getName()` returns the name of the class, such as `Action`, instead of `Step`
+* `Example` is an `ArrayObject`, so `json_encode()` returns its data. `Codeception\Util\Maybe` is an `IteratorAggregate`, without `current()` and `next()`
+* `Codeception\Codecept`, `Codeception\Test\Descriptor` and `Codeception\Attribute\Incomplete` are final
+* Parameters of many public methods have other names, which concerns named arguments
+* Methods that override those of the core have to be compatible with stricter types: `skip()` and `incomplete()` of `Scenario` return `never`, `getScenario()` of `Codeception\Test\Unit` never returns null, `create()` of `ModuleContainer` returns a `Module`, and `retry*` actions have the return type of the action
+* A command of a project that is called `run:Unit` is what `codecept run Unit` executes with symfony/console 8.2. `codecept run -- Unit` runs the suite
+
+**Removed:**
+
+* Running tests with `new Codeception\Codecept($options)`, only its constant `VERSION` is left
+* The subscribers in `Codeception\Subscriber` and generators in `Codeception\Lib\Generator` that were internal to the core
+* `getResultAggregator()` of tests: listen to the events of tests, or call `SuiteEvent::getResult()` after the suite
+* `addTest()`, `addSuccessful()`, `addWarning()`, `addToAssertionCount()`, `getLastFailure()`, `popLastFailure()` and `wasSuccessfulAndNoTestIsRiskyOrSkippedOrIncomplete()` of `ResultAggregator`
+* The internal event `suite.start`
+* `Scenario::getMetaStep()` and `Scenario::setMetaStep()`, `Configuration::baseDir()`, `Configuration::loadBootstrap()`, `Suite::run()`, `Suite::addTest()`, `fetchDependencies()` of tests, except for `TestCaseWrapper`, `Step::saveTrace()`, `Codecept::versionString()`, `Metadata::setParamsFromAnnotations()` and `Metadata::setParamsFromAttributes()`
+* The option `animate_slides` of the extension Recorder and the template `init Dependencies`
+* The settings `be_strict_about_changes_to_global_state`, `disallow_test_output` and `lint`, which had no effect
+* Methods and properties that were hardly of use outside of the core: `Module::$storage`, `Extension::$globalConfig`, `Step::$executed`, `Meta::setPrefix()`, `Meta::setTraceInfo()`, `Configuration::applyOverrides()`, `Annotation::raw()`, `Annotation::attribute()`, `Descriptor::getTestDataSetIndex()`, and some of `Output`, `Message` and `HtmlReporter`
+* Classes that only the core used, such as the traits in `Codeception\Test\Feature`, the interfaces `Codeception\Test\Interfaces\Dependent`, `Plain` and `StrictCoverage`, `Codeception\Test\Filter`, `Codeception\Reporter\JUnitReporter` and `PhpUnitReporter`, `Codeception\Step\Skip` and `Incomplete`, `Codeception\Exception\RemoteException`, `Codeception\Lib\PauseShell`, `Codeception\Lib\Console\MessageFactory`, `Codeception\Util\StackTraceFilter` and `Codeception\Coverage\SuiteSubscriber`
+* `Suite::reportUselessTests()`, `collectCodeCoverage()`, `reorderDependencies()` and `initPHPUnitConfiguration()`, `realRun()` and `setEventDispatcher()` of tests, `Cest::executeHook()` and `invoke()`, `Metadata::setBeforeClassMethods()` and similar ones, `Lib\Parser::prepareToRun()`, `ModuleContainer::throwMissingModuleExceptionWithSuggestion()`, protected members of the commands such as `Run::runSuites()`, the constants `STATUS_*` of tests except for `OK`, `FAIL` and `ERROR`, the traits `StaticEventsTrait`, `ActorTrait` and `TemplateHelpersTrait`, and the fourth parameter of `Codeception\Util\Template`
+* The property `isTry` of steps, which custom step decorators used to set
+* The requirements `symfony/finder` and `symfony/css-selector`: add them to the project if it uses them
+
+
+
+### module-symfony 3.12.0: 3.12.0
+
+Released by [![](https://avatars.githubusercontent.com/u/64917965?v=4&s=16){:height="16" width="16"} TavoNiievez](https://github.com/TavoNiievez) on 2026/12/25 03:53:36 / [Repository](https://github.com/Codeception/module-symfony)   / [Releases](https://github.com/Codeception/module-symfony/releases)
+
+
+
+## What's Changed
+* Fix route parameters no longer being compared as strings by **[cs278](https://github.com/cs278)** in https://github.com/Codeception/module-symfony/pull/249
+* Support Symfony 8.2 by **[W0rma](https://github.com/W0rma)** in https://github.com/Codeception/module-symfony/pull/253
+
+
+**Full Changelog**: https://github.com/Codeception/module-symfony/compare/3.11.0...3.12.0
+
+
+### module-laravel 3.3.0: 3.3.0
+
+Released by [![](https://avatars.githubusercontent.com/u/64917965?v=4&s=16){:height="16" width="16"} TavoNiievez](https://github.com/TavoNiievez) on 2026/12/25 03:44:49 / [Repository](https://github.com/Codeception/module-laravel)   / [Releases](https://github.com/Codeception/module-laravel/releases)
+
+
+
+This release can be installed with Codeception 6, in addition to version 5.
+
+## What's Changed
+* Allow Codeception 6 by **[TavoNiievez](https://github.com/TavoNiievez)** in https://github.com/Codeception/module-laravel/pull/61
+* Test each version of Laravel with the Symfony version it supports by **[TavoNiievez](https://github.com/TavoNiievez)** in https://github.com/Codeception/module-laravel/pull/62
+
+
+**Full Changelog**: https://github.com/Codeception/module-laravel/compare/3.2.2...3.3.0
+
+
+### module-webdriver 4.1.0: 4.1.0
+
+Released by [![](https://avatars.githubusercontent.com/u/64917965?v=4&s=16){:height="16" width="16"} TavoNiievez](https://github.com/TavoNiievez) on 2026/12/25 03:44:44 / [Repository](https://github.com/Codeception/module-webdriver)   / [Releases](https://github.com/Codeception/module-webdriver/releases)
+
+
+
+This release can be installed with Codeception 6, in addition to version 5.
+
+## What's Changed
+* `waitForText`: Add missing `@param` ([#149](https://github.com/Codeception/module-webdriver/issues/149)) by **[rhuijts](https://github.com/rhuijts)** in https://github.com/Codeception/module-webdriver/pull/150
+* Allow Codeception 6 by **[TavoNiievez](https://github.com/TavoNiievez)** in https://github.com/Codeception/module-webdriver/pull/152
+
+## New Contributors
+* **[rhuijts](https://github.com/rhuijts)** made their first contribution in https://github.com/Codeception/module-webdriver/pull/150
+
+**Full Changelog**: https://github.com/Codeception/module-webdriver/compare/4.0.5...4.1.0
+
+
+### module-doctrine 3.4.0: 3.4.0
+
+Released by [![](https://avatars.githubusercontent.com/u/64917965?v=4&s=16){:height="16" width="16"} TavoNiievez](https://github.com/TavoNiievez) on 2026/12/25 03:44:39 / [Repository](https://github.com/Codeception/module-doctrine)   / [Releases](https://github.com/Codeception/module-doctrine/releases)
+
+
+
+This release can be installed with Codeception 6, in addition to version 5.
+
+## What's Changed
+* Allow Codeception 6 by **[TavoNiievez](https://github.com/TavoNiievez)** in https://github.com/Codeception/module-doctrine/pull/52
+* Fix the errors that PHPStan reports in tests by **[TavoNiievez](https://github.com/TavoNiievez)** in https://github.com/Codeception/module-doctrine/pull/53
+
+
+**Full Changelog**: https://github.com/Codeception/module-doctrine/compare/3.3.1...3.4.0
+
+
+### module-rest 3.5.0: 3.5.0
+
+Released by [![](https://avatars.githubusercontent.com/u/64917965?v=4&s=16){:height="16" width="16"} TavoNiievez](https://github.com/TavoNiievez) on 2026/12/25 03:44:33 / [Repository](https://github.com/Codeception/module-rest)   / [Releases](https://github.com/Codeception/module-rest/releases)
+
+
+
+This release can be installed with Codeception 6, in addition to version 5.
+
+It also fixes XPath expressions such as `//name[text() = '']`, which no longer found `null` and empty strings with PHP 8.2.37, 8.4.29 and later.
+
+## What's Changed
+* Allow Codeception 6 by **[TavoNiievez](https://github.com/TavoNiievez)** in https://github.com/Codeception/module-rest/pull/125
+* Find null and empty strings by XPath with current PHP versions by **[TavoNiievez](https://github.com/TavoNiievez)** in https://github.com/Codeception/module-rest/pull/126
+
+
+**Full Changelog**: https://github.com/Codeception/module-rest/compare/3.4.4...3.5.0
+
+
+### lib-innerbrowser 4.2.0: 4.2.0
+
+Released by [![](https://avatars.githubusercontent.com/u/64917965?v=4&s=16){:height="16" width="16"} TavoNiievez](https://github.com/TavoNiievez) on 2026/12/25 03:44:28 / [Repository](https://github.com/Codeception/lib-innerbrowser)   / [Releases](https://github.com/Codeception/lib-innerbrowser/releases)
+
+
+
+This release can be installed with Codeception 6, in addition to version 5.
+
+## What's Changed
+* Allow Codeception 6 by **[TavoNiievez](https://github.com/TavoNiievez)** in https://github.com/Codeception/lib-innerbrowser/pull/88
+
+
+**Full Changelog**: https://github.com/Codeception/lib-innerbrowser/compare/4.1.1...4.2.0
+
+
 ### Codeception 5.4.0: 5.4.0
 
 Released by [![](https://avatars.githubusercontent.com/u/20659830?v=4&s=16){:height="16" width="16"} W0rma](https://github.com/W0rma) on 2026/12/12 08:24:53 / [Repository](https://github.com/Codeception/Codeception)   / [Releases](https://github.com/Codeception/Codeception/releases)
@@ -2612,75 +2829,6 @@ Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:heigh
 * 2.5 branch makes Codeception 5 compatible with Symfony 4.4 components
 
 
-### Codeception 5.0.0: 5.0.0
-
-Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:height="16" width="16"} Naktibalda](https://github.com/Naktibalda) on 2022/07/28 08:41:10 / [Repository](https://github.com/Codeception/Codeception)   / [Releases](https://github.com/Codeception/Codeception/releases)
-
-
-
-#### 5.0.0
-
-[Blog post](https://codeception.com/07-28-2022/codeception-5.html)
-
-Summary of all differences from Codeception 4
-
-##### Added
-
-* Basic attribute support
-* `--shard`, `--grep`, `--filter` options
-* Test can be filtered by data provider case number or name
-* Tests of all formats are reported as useless if they perform no assertions and `reports_useless_tests` setting is enabled
-* Array of variables can be passed to all `pause` functions/methods
-* Dynamic configuration with parameters can use arrays and other non-string types ([#6409](https://github.com/Codeception/Codeception/issues/6409))
-* `codecept_pause` function and `$this->pause()` in unit tests ([#6387](https://github.com/Codeception/Codeception/issues/6387))
-* Interactive console is executed in the scope of paused test class.
-* New code coverage settings:
-  - `path_coverage` - enables path and branch coverage
-  - `strict_covers_annotation` - marks test as risky if it has `@covers` annotation but executes some other code
-  - `ignore_deprecated_code` - doesn't collect code coverage for code having `@deprecated` annotation
-  - `disable_code_coverage_ignore` - ignores `@codeCoverageIgnore`, `@codeCoverageIgnoreStart` and `@codeCoverageIgnoreEnd` annotations
-* Optional value to `fail-fast` option
-* Dynamic configuration with parameters can use arrays and other non-string types
-
-##### Changed
-
-* PHPUnit is no longer the engine of Codeception, but TestCase format is still supported and assertions are still used
-* Generators create namespaced test suites by default
-* Replaced Hoa Console with PsySH in `codecept console`
-* Used Symfony VarDumper in `codecept_debug`
-* Fixed DotReporter output format
-* Module `after` and `failed` hooks are executed in reverse order
-* Introduced strict typing and other features of PHP 7 and 8.
-* Cest format can use data providers from other classes
-* Fixed injecting dependencies to actor in Cest and Gherkin formats [#6506](https://github.com/Codeception/Codeception/issues/6506)
-* Variadic parameters can be skipped in dependency injection [#6505](https://github.com/Codeception/Codeception/issues/6505)
-* Deprecated untyped method arguments in Cest format [#6521](https://github.com/Codeception/Codeception/issues/6521)
-
-##### Removed
-
-* `JSON` and `TAP` report formats
-* Code coverage blacklist functionality
-* `generate:cept` command (`Cept` format itself is deprecated)
-* Deprecated class aliases:
-  - Codeception\TestCase\Test
-  - Codeception\Platform\Group
-  - Codeception\Platform\Group
-  - Codeception\TestCase
-* Settings
-  - `log_incomplete_skipped`
-  - `paths.log` (replaced by `paths.output`)
-  - Suite setting `class_name` (replaced by `actor`)
-  - Global setting `actor` (replaced by `actor_prefix`)
-* `Configuration::logDir` method (replaced by `Configuration::outputDir` in 2.0)
-* Custom reporters implementing TestListener are no longer supported and must be converted to Extensions
-
-##### Supported versions
-
-* PHP 8
-* PHPUnit 9 (prepared for upcoming PHPUnit 10)
-* Symfony 4.4 - 6.x
-
-
 ### module-webdriver 3.1.2: 3.1.2
 
 Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:height="16" width="16"} Naktibalda](https://github.com/Naktibalda) on 2022/07/27 09:10:01 / [Repository](https://github.com/Codeception/module-webdriver)   / [Releases](https://github.com/Codeception/module-webdriver/releases)
@@ -4454,31 +4602,6 @@ Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:heigh
 Add support for IS NOT NULL in database assertions [#12](https://github.com/Codeception/module-db/issues/12) 
 
 
-### module-symfony 1.5.0: 1.5.0
-
-Released by [![](https://avatars.githubusercontent.com/u/64917965?v=4&s=16){:height="16" width="16"} TavoNiievez](https://github.com/TavoNiievez) on 2020/12/11 20:50:16 / [Repository](https://github.com/Codeception/module-symfony)   / [Releases](https://github.com/Codeception/module-symfony/releases)
-
-
-
-* New method by **[ThomasLandauer](https://github.com/ThomasLandauer)**:
-  * dontSeeInSession
-
-* New methods by **[TavoNiievez](https://github.com/TavoNiievez)**:
-  * dontSeeRememberedAuthentication
-  * grabNumRecords
-  * seeEventTriggered
-  * seeRememberedAuthentication
-  * seeSessionHasValues
-  * persistPermanentService
-
-* Now you can run test for all the methods of this module in https://github.com/Codeception/symfony-module-tests .
-
-* **BC:** Remove PHP 7.0 support ([#69](https://github.com/Codeception/module-symfony/issues/69)), code standards updated to PHP 7.1+ ([#75](https://github.com/Codeception/module-symfony/issues/75))
-* **BC:** Removed parameter flags in `seeAuthentication`, `dontSeeAuthentication` and `persistService`, use  `seeRememberedAuthentication`, `dontSeeRememberedAuthentication` and `persistPermanentService` instead.
-
-> Minor logical change in [#74](https://github.com/Codeception/module-symfony/issues/74).
-
-
 ### module-mongodb 1.1.1: Support PHP 8
 
 Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:height="16" width="16"} Naktibalda](https://github.com/Naktibalda) on 2020/11/26 07:20:07 / [Repository](https://github.com/Codeception/module-mongodb)   / [Releases](https://github.com/Codeception/module-mongodb/releases)
@@ -4860,25 +4983,6 @@ Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:heigh
 
 
 
-### lib-innerbrowser 1.3.2: 
-
-Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:height="16" width="16"} Naktibalda](https://github.com/Naktibalda) on 2020/07/05 14:22:41 / [Repository](https://github.com/Codeception/lib-innerbrowser)   / [Releases](https://github.com/Codeception/lib-innerbrowser/releases)
-
-
-
-* Updated (dont)seeCurrentUrlMatches methods to use wrapper method instead of deprecated assert(Not)RegExp method.
-* Fixed various code smells reported by PhpStorm
-
-
-### module-webdriver 1.1.0: switchToFrame
-
-Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:height="16" width="16"} Naktibalda](https://github.com/Naktibalda) on 2020/05/31 08:52:02 / [Repository](https://github.com/Codeception/module-webdriver)   / [Releases](https://github.com/Codeception/module-webdriver/releases)
-
-
-
-* Introduced switchToFrame method [#9](https://github.com/Codeception/module-webdriver/issues/9) 
-
-
 ### module-asserts 1.2.1: Require lib-asserts 1.12+
 
 Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:height="16" width="16"} Naktibalda](https://github.com/Naktibalda) on 2020/04/20 07:28:56 / [Repository](https://github.com/Codeception/module-asserts)   / [Releases](https://github.com/Codeception/module-asserts/releases)
@@ -5006,15 +5110,6 @@ Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:heigh
 
 
 Use assertStringNotContainsString instead of assertNotContains in dontSeeInShellOutput
-
-
-### module-rest 1.2.0: Response validation using JsonSchema
-
-Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:height="16" width="16"} Naktibalda](https://github.com/Naktibalda) on 2020/02/01 19:29:49 / [Repository](https://github.com/Codeception/module-rest)   / [Releases](https://github.com/Codeception/module-rest/releases)
-
-
-
-
 
 
 ### module-yii2 1.1.0: Module implements Codeception's MultiSession
