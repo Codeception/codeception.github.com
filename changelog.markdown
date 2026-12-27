@@ -9,6 +9,36 @@ title: Codeception Changelog
 
 
 
+### Codeception 6.0.0-RC2: 6.0.0-RC2
+
+Released by [![](https://avatars.githubusercontent.com/u/64917965?v=4&s=16){:height="16" width="16"} TavoNiievez](https://github.com/TavoNiievez) on 2026/12/26 22:08:17 / [Repository](https://github.com/Codeception/Codeception)   / [Releases](https://github.com/Codeception/Codeception/releases)
+
+
+
+**Faster and with less memory**, without a setting for it:
+
+* Unit tests, Cests, Cepts and features need about a third less time around the code of the tests than in RC1, and so does printing steps
+* Test cases of PHPUnit are created when they are run instead of when they are loaded, so they hold less memory, data sets less than half
+* PHPUnit doesn't write out the title and data of each test for events that nothing receives
+* Classes that a run doesn't need are not loaded, and events are only created if there are listeners
+* The configuration of PHPUnit is built when something reads it, so runs without test cases of PHPUnit start faster
+* Steps in page objects and step objects need about a fifth less time, as their calls are found without the whole backtrace
+* Steps of Gherkin are only compared with definitions that start with the same words
+
+**Behaviour changes:**
+
+* A listener that adds a copy of a test case to a suite gets a test with a state of its own, instead of one that shares the test case and the injector
+* Test cases that aren't run, such as those of other groups, are never created, so their destructors don't run either
+
+**Fixed:**
+
+* Modules that set `$requiredFields` after the constructor of `Module` has run can be enabled without settings, as in Codeception 5
+* `getPhpCode()` of steps respects the given length for the whole code instead of only for the arguments, as in Codeception 5
+* `getLength()` and `width()` of a console message without an output don't count the tags of styles, as in Codeception 5
+
+
+
+
 ### Codeception 6.0.0-RC1: 6.0.0-RC1
 
 Released by [![](https://avatars.githubusercontent.com/u/64917965?v=4&s=16){:height="16" width="16"} TavoNiievez](https://github.com/TavoNiievez) on 2026/12/25 03:58:33 / [Repository](https://github.com/Codeception/Codeception)   / [Releases](https://github.com/Codeception/Codeception/releases)
@@ -2789,16 +2819,6 @@ Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:heigh
 * Fixed false negative message about stecman/symfony-console-completion package by **[geega](https://github.com/geega)** ([#6541](https://github.com/Codeception/Codeception/issues/6541))
 * Fixed a number of issues in template functionality ([#6552](https://github.com/Codeception/Codeception/issues/6552))
 * Fixed DataProvider, to properly load dataProviders from abstract classes by **[Basster](https://github.com/Basster)** ([#6549](https://github.com/Codeception/Codeception/issues/6549))
-
-
-### Codeception 4.2.2: 4.2.2
-
-Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:height="16" width="16"} Naktibalda](https://github.com/Naktibalda) on 2022/08/13 13:56:22 / [Repository](https://github.com/Codeception/Codeception)   / [Releases](https://github.com/Codeception/Codeception/releases)
-
-
-
-* Propagate --ext and --override parameters to included test suites ([#6536](https://github.com/Codeception/Codeception/issues/6536))
-* Fixed false negative message about stecman/symfony-console-completion package ([#6541](https://github.com/Codeception/Codeception/issues/6541))
 
 
 ### module-rest 3.2.0: 3.2.0
