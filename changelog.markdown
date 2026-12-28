@@ -9,6 +9,49 @@ title: Codeception Changelog
 
 
 
+### Codeception 6.0.0-RC3: 6.0.0-RC3
+
+Released by [![](https://avatars.githubusercontent.com/u/64917965?v=4&s=16){:height="16" width="16"} TavoNiievez](https://github.com/TavoNiievez) on 2026/12/28 07:05:13 / [Repository](https://github.com/Codeception/Codeception)   / [Releases](https://github.com/Codeception/Codeception/releases)
+
+
+
+**Independent of PHPUnit:**
+
+* PHPUnit is installed with Codeception as before, and its test cases, attributes, assertions and mocks work as before. Projects that use none of them may leave it out with `"replace": {"phpunit/phpunit": "*"}` in their `composer.json`. Cests, Cepts and features run without it, and so do reports and code coverage
+* Unit tests need PHPUnit, and so do the assertions of modules, such as those of Asserts, PhpBrowser, REST and WebDriver. Codeception tells so when they miss it
+* `Codeception\TestInterface` and `Codeception\Test\Interfaces\Descriptive` don't extend interfaces of PHPUnit any more, but `Codeception\Test\Test` still implements them, so that modules and extensions find what they expect
+* New exceptions for modules and helpers that shouldn't depend on PHPUnit: `Codeception\Exception\Failure`, `Skipped` and `Incomplete`. If PHPUnit is installed, it recognizes them as its own
+* The core uses 11 instead of 21 classes that PHPUnit marks as internal, and almost all of them in one place, so that a new version of PHPUnit is less likely to break it
+
+**For formats and frameworks:**
+
+* A test format that implements `Codeception\Test\Loader\ClaimsFiles` is asked for each file before the built-in ones, so that it can share names of files such as `*Test.php` with them. Other formats still come after the built-in ones
+* A format whose tests extend `TestCaseWrapper` can run them again with a new test case, given to `renew()`, and tells with `isNextTo()` which names are those of other tests, so that `-g failed` doesn't run tests whose names only start the same
+* PHPUnit 13.4.7 is accepted again, so that frameworks and tools which are bound to a version of PHPUnit can be installed next to Codeception
+
+**Behaviour changes:**
+
+* Tests that depend on each other in a circle are errors ([#5318](https://github.com/Codeception/Codeception/issues/5318))
+* `ACest.php:show` in a group file and in `_output/failed` no longer selects `showAll` as well, if there is a test called `show`. Other beginnings of names work as before ([#6724](https://github.com/Codeception/Codeception/issues/6724))
+* `behat/gherkin` is no longer installed with Codeception. Projects with `.feature` files need `composer require --dev behat/gherkin` ([#6971](https://github.com/Codeception/Codeception/issues/6971))
+* `params: [.env, env]` prefers the variables of the environment with vlucas/phpdotenv as well, as it does with symfony/dotenv. For the values of the file, use `[env, .env]` ([#6923](https://github.com/Codeception/Codeception/issues/6923))
+* `expectUserDeprecationMessage()` only counts deprecations after `setUp()` and `_before()`, as in PHPUnit
+* Missing keys of examples and snapshots that differ throw `Codeception\Exception\Failure` instead of the exception of PHPUnit that it extends, which JUnit reports show as their `type`
+* A Codeception that is started inside of a run of PHPUnit doesn't replace the configuration of this run
+* `settings: memory_limit` has no value by default. Codeception still raises lower limits of PHP to 1024M, but it leaves higher ones alone, such as those of `php -d memory_limit=-1` or a bootstrap file
+* The configuration of PHPUnit is built at the start again, and PHPUnit describes each of its tests for the events that nothing receives. This only uses what PHPUnit offers to everyone, but takes a few milliseconds of what RC2 had saved
+
+**Fixed:**
+
+* Processes that a test forks keep their exit code. They ended with 125 and "COMMAND DID NOT FINISH PROPERLY", so the test believed that they had failed
+* Subscribers of the event `Test\Finished` of PHPUnit are notified, so that function mocks of `php-mock/php-mock-phpunit` end with their test
+* `#[IgnoreDeprecations]` of PHPUnit works in test cases: these deprecations are neither reported nor thrown by `convert_deprecations_to_exceptions`
+* `#[WithoutErrorHandler]` of PHPUnit works in test cases: warnings and notices don't become exceptions in these tests
+* Static methods of test cases are tests again, as in Codeception 5 and PHPUnit. RC1 and RC2 left them out without a word
+
+**Full Changelog**: https://github.com/Codeception/Codeception/compare/6.0.0-RC2...6.0.0-RC3
+
+
 ### Codeception 6.0.0-RC2: 6.0.0-RC2
 
 Released by [![](https://avatars.githubusercontent.com/u/64917965?v=4&s=16){:height="16" width="16"} TavoNiievez](https://github.com/TavoNiievez) on 2026/12/26 22:08:17 / [Repository](https://github.com/Codeception/Codeception)   / [Releases](https://github.com/Codeception/Codeception/releases)
@@ -2807,18 +2850,6 @@ Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:heigh
 * Fixed remote code coverage for namespaced suites ([#6533](https://github.com/Codeception/Codeception/issues/6533))
 * Fixed data provider in abstract Cest class **[p-golovin](https://github.com/p-golovin)** ([#6560](https://github.com/Codeception/Codeception/issues/6560))
 * Fixed issue when include groups and test groups empty **[geega](https://github.com/geega)** ([#6557](https://github.com/Codeception/Codeception/issues/6557))
-
-
-### Codeception 5.0.1: 5.0.1
-
-Released by [![](https://avatars.githubusercontent.com/u/395992?v=4&s=16){:height="16" width="16"} Naktibalda](https://github.com/Naktibalda) on 2022/08/13 16:49:00 / [Repository](https://github.com/Codeception/Codeception)   / [Releases](https://github.com/Codeception/Codeception/releases)
-
-
-
-* Propagate --ext and --override parameters to included test suites by **[calvinalkan](https://github.com/calvinalkan)** ([#6536](https://github.com/Codeception/Codeception/issues/6536))
-* Fixed false negative message about stecman/symfony-console-completion package by **[geega](https://github.com/geega)** ([#6541](https://github.com/Codeception/Codeception/issues/6541))
-* Fixed a number of issues in template functionality ([#6552](https://github.com/Codeception/Codeception/issues/6552))
-* Fixed DataProvider, to properly load dataProviders from abstract classes by **[Basster](https://github.com/Basster)** ([#6549](https://github.com/Codeception/Codeception/issues/6549))
 
 
 ### module-rest 3.2.0: 3.2.0
