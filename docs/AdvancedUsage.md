@@ -202,6 +202,9 @@ You can execute one (or several) specific groups of tests:
 php vendor/bin/codecept run -g admin -g editor
 ```
 
+Groups only select which tests are executed; they don't define the order in which they run.
+The order of tests listed in a group has no effect. See [Execution Order](#Execution-Order) for how Codeception orders tests.
+
 The concept of groups was taken from PHPUnit and behaves in the same way. You can use the `Group` attribute to add a test to a group.
 
 ```php
@@ -634,6 +637,28 @@ public function myTest(Scenario $scenario)
 ```
 
 `Codeception\Scenario` is also available in Actor classes and StepObjects. You can access it with `$this->getScenario()`.
+
+## Execution Order
+
+`codecept run` executes one suite at a time. Suites declared under the `suites` key in `codeception.yml` run first, in the order they are declared.
+The remaining suites found in `tests` follow, sorted by the filename of their `*.suite.yml` (or `*.suite.dist.yml`) config.
+So without a `suites` key, `Acceptance` runs before `Api`. To run `Api` first, declare the suites in `codeception.yml`:
+
+```yaml
+suites:
+  Api: ~
+  Acceptance: ~
+```
+
+Or name the suites on the command line. They run in the given order:
+
+```
+php vendor/bin/codecept run Api,Acceptance -g myGroup
+```
+
+Inside a suite, tests run in alphabetical order unless [shuffle](#Shuffle) is enabled.
+[Dependencies](#Dependencies) reorder tests only within a suite. A test can't depend on a test from another suite.
+Avoid tests that rely on state left behind by another suite. Prepare the required state in `_before`, a helper or [fixtures](/docs/Data) instead.
 
 ## Shuffle
 
