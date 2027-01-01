@@ -9,6 +9,22 @@ title: Codeception Changelog
 
 
 
+### module-phalcon5 v2.1.0: v2.1.0
+
+Released by [![](https://avatars.githubusercontent.com/u/1073784?v=4&s=16){:height="16" width="16"} niden](https://github.com/niden) on 2027/01/01 02:25:48 / [Repository](https://github.com/Codeception/module-phalcon5)   / [Releases](https://github.com/Codeception/module-phalcon5/releases)
+
+
+
+- Added support for Codeception 6 [[#13](https://github.com/Codeception/module-phalcon5/issues/13)](https://github.com/Codeception/module-phalcon5/pull/13)
+- Changed the minimum PHP version to 8.1. Projects with PHP 8.0 stay on 2.0.1
+- Fixed the error `Property Phalcon\Http\Cookie::$restored does not exist` with Phalcon 5.14 and later [[#12](https://github.com/Codeception/module-phalcon5/issues/12)](https://github.com/Codeception/module-phalcon5/issues/12)
+- Fixed the second test when the application keeps its database connection for all tests [[#11](https://github.com/Codeception/module-phalcon5/issues/11)](https://github.com/Codeception/module-phalcon5/issues/11)
+- Fixed the second request of a test with PHPUnit 12 and later [[#13](https://github.com/Codeception/module-phalcon5/issues/13)](https://github.com/Codeception/module-phalcon5/pull/13)
+- Fixed requests when the `request` service is a test double of an interface
+- Fixed deprecations of PHP 8.4 and 8.5
+
+
+
 ### Codeception 6.0.0-RC3: 6.0.0-RC3
 
 Released by [![](https://avatars.githubusercontent.com/u/64917965?v=4&s=16){:height="16" width="16"} TavoNiievez](https://github.com/TavoNiievez) on 2026/12/28 07:05:13 / [Repository](https://github.com/Codeception/Codeception)   / [Releases](https://github.com/Codeception/Codeception/releases)
