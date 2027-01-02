@@ -391,7 +391,8 @@ and settings). Just pass the `.yml` filename as the `-c` parameter to execute te
 ### Group Files
 
 Groups can be defined in global or suite configuration files.
-Tests for groups can be specified as an array of file names or directories containing them:
+Tests for groups can be specified as an array of file names or directories containing them.
+The order of the listed files doesn't affect the [execution order](/docs/AdvancedUsage#Execution-Order):
 
 ```yaml
 groups:
